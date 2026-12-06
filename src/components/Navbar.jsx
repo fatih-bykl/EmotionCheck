@@ -56,7 +56,7 @@ export default function Navbar({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-                  Tone<span className="text-indigo-600 dark:text-indigo-400">Check</span>
+                  Emotion<span className="text-indigo-600 dark:text-indigo-400">Check</span>
                 </span>
                 <span className="hidden sm:inline-block rounded-md bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
                   AI Filtresi
