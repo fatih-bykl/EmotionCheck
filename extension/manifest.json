@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "EmotionCheck - Duygusal Ton Filtresi",
+  "version": "1.0.0",
+  "description": "WhatsApp, Gmail ve web mesajlarınızı göndermeden önce tonunu analiz eder ve güvenle revize eder.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "EmotionCheck Duygusal Filtre"
+  },
+  "permissions": ["activeTab", "storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://mail.google.com/*", "*://web.whatsapp.com/*", "*://app.slack.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

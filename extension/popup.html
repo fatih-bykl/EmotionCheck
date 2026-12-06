@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>EmotionCheck Eklenti</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <span class="icon">🛡️</span>
+      <span class="title">EmotionCheck</span>
+    </div>
+    <span class="badge">Eklenti Modu</span>
+  </div>
+
+  <div class="container">
+    <label for="recipient">Kime Yazıyorsunuz?</label>
+    <select id="recipient">
+      <option value="patron">👔 Patron / Yönetici</option>
+      <option value="musteri">💼 Müşteri / Ortak</option>
+      <option value="es">❤️ Eş / Aile</option>
+      <option value="hoca">🎓 Hoca / Akademisyen</option>
+      <option value="arkadas">🤝 İş Arkadaşı</option>
+      <option value="diger">👥 Genel</option>
+    </select>
+
+    <label for="textInput">Mesajınızı Buraya Yapıştırın:</label>
+    <textarea id="textInput" rows="4" placeholder="Örn: 'Bunu daha önce konuşmuştuk, neden hala bitmedi?'"></textarea>
+
+    <button id="analyzeBtn" class="btn primary">🔍 Tonu Analiz Et</button>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span>Psikolojik ton ve algı inceleniyor...</span>
+    </div>
+
+    <div id="results" class="results hidden">
+      <div class="card tone-card">
+        <h4>Ton Dağılımı</h4>
+        <div id="toneBars"></div>
+      </div>
+
+      <div class="card perception-card">
+        <h4>Karşı Taraf Ne Hisseder?</h4>
+        <p id="perceptionText"></p>
+      </div>
+
+      <div class="card revisions-card">
+        <h4>Hızlı Revizyon Seçenekleri</h4>
+        <div class="revision-buttons">
+          <button class="rev-tab active" data-type="polite">🌿 Daha Nazik</button>
+          <button class="rev-tab" data-type="assertive">🎯 Daha Net</button>
+          <button class="rev-tab" data-type="corporate">🏢 Kurumsal</button>
+        </div>
+        <div class="revision-box">
+          <div id="revisionContent"></div>
+          <button id="copyBtn" class="btn small">📋 Kopyala</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="http://localhost:5173" target="_blank">🌐 EmotionCheck Web ve Kontrol Panelini Aç</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

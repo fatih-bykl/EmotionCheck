@@ -1,0 +1,20 @@
+{
+  "name": "EmotionCheck - Duygusal Ton ve İletişim Filtresi",
+  "short_name": "EmotionCheck",
+  "description": "Öfke ve stres anında yanlış anlaşılmaları önleyen yapay zeka iletişim filtresi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "utilities", "social"]
+}

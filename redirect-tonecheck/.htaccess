@@ -1,0 +1,10 @@
+# Eski ToneCheck adresini yeni EmotionCheck adresine kalıcı olarak yönlendirir.
+# Hosting'de public_html/tonecheck/.htaccess olarak durur.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Eski veritabanı klasörü dışarıya kapalı
+  RewriteRule ^data(/|$) - [F,L]
+  # Tanıtım videosu eski adresinde erişilebilir kalsın
+  RewriteRule \.mp4$ - [L]
+  RewriteRule ^(.*)$ /emotioncheck/$1 [R=301,L]
+</IfModule>

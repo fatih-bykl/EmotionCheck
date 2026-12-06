@@ -1,0 +1,35 @@
+# EmotionCheck Apache .htaccess configuration for subfolder hosting
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /emotioncheck/
+
+  # Veritabanı klasörüne dışarıdan erişimi engelle
+  RewriteRule ^data(/|$) - [F,L]
+
+  # If requesting api route, pass through
+  RewriteCond %{REQUEST_URI} ^/emotioncheck/api [NC,OR]
+  RewriteCond %{REQUEST_URI} ^/emotioncheck/api.php [NC]
+  RewriteRule ^ - [L]
+
+  # If requesting actual file or directory, serve directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Otherwise redirect all requests to index.html for SPA routing
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Enable GZIP compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Security and caching headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Access-Control-Allow-Origin "*"
+  Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+  Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
